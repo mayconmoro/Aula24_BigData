@@ -1,0 +1,24 @@
+import os 
+import pandas as pd 
+import polars as pl # biblioteca de manipulação de dados em larga escala
+from datetime import datetime # trabalhar com o tempo
+
+os.system('cls')
+
+ENDERECO_DADOS ='./../DADOS/'
+
+try:
+    inicio = datetime.now()
+    print('Carregando...')
+
+    
+    df_bolsa_familia = pd.read_csv(ENDERECO_DADOS + '202601_NovoBolsaFamilia.csv', sep= ';', encoding= 'iso-8859-1')
+
+    print(df_bolsa_familia)
+
+    final = datetime.now()
+
+    print(f'Tempo de execução: {final - inicio}')
+
+except Exception as e:
+    print(f'Erro: {e}')
